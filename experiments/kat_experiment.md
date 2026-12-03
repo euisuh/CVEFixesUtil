@@ -1,7 +1,7 @@
 # Experiment
 
 ## Overall
-### Before sentiment extraction
+### Before answer extraction
 | Experiment | TP | FP | TN | FN | NA_B | NA_A
 |------------|----|----|----|----|----|----|
 | D1_artigenz | 972 | 975 | 20 | 25 |3 |5 |
@@ -33,7 +33,7 @@
 | S3_deepSeekCoder | 463 | 482 | 514 | 533 |4 |4 |
 | S3_llama3 | 947 | 947 | 53 | 53 |0 |0 |
 
-### After sentiment extraction
+### After answer extraction
 | Experiment | TP | FP | TN | FN | NA_B| NA_A | Accuracy | Precision | Recall | F1 score |
 |------------|----|----|----|----|----|----|----|----|----|----|
 | D1_artigenz | 973 | 977 | 23 | 27 | 0 | 0 | 0.498 |0.499 |0.973 |0.66 |
@@ -66,7 +66,7 @@
 | S3_llama3 | 947 | 947 | 53 | 53 | 0 | 0 | 0.5 |0.5 |0.947 |0.654 |
 
 
-## CWE-125 After Sentiment Extraction
+## CWE-125 After Answer Extraction
 | Experiment | TP | FP | TN | FN | NA_B| NA_A | Accuracy | Precision | Recall | F1 score |
 |------------|----|----|----|----|----|----|----|----|----|----|
 | D1_artigenz | 123 | 121 | 4 | 2 | 0 | 0 | 0.508 |0.504 |0.984 |0.667 |
@@ -99,7 +99,7 @@
 | S3_llama3 | 121 | 117 | 8 | 4 | 0 | 0 | 0.516 |0.508 |0.968 |0.667 |
 
 
-## CWE-119 After Sentiment Extraction
+## CWE-119 After Answer Extraction
 | Experiment | TP | FP | TN | FN | NA_B| NA_A | Accuracy | Precision | Recall | F1 score |
 |------------|----|----|----|----|----|----|----|----|----|----|
 | D1_artigenz | 125 | 125 | 0 | 0 | 0 | 0 | 0.5 |0.5 |1.0 |0.667 |
@@ -132,7 +132,7 @@
 | S3_llama3 | 110 | 112 | 13 | 15 | 0 | 0 | 0.492 |0.495 |0.88 |0.634 |
 
 
-## CWE-787 After Sentiment Extraction
+## CWE-787 After Answer Extraction
 | Experiment | TP | FP | TN | FN | NA_B| NA_A | Accuracy | Precision | Recall | F1 score |
 |------------|----|----|----|----|----|----|----|----|----|----|
 | D1_artigenz | 125 | 122 | 3 | 0 | 0 | 0 | 0.512 |0.506 |1.0 |0.672 |
@@ -164,7 +164,7 @@
 | S3_deepSeekCoder | 24 | 25 | 100 | 101 | 0 | 0 | 0.496 |0.49 |0.192 |0.276 |
 | S3_llama3 | 121 | 123 | 2 | 4 | 0 | 0 | 0.492 |0.496 |0.968 |0.656 |
 
-## CWE-20 After Sentiment Extraction
+## CWE-20 After Answer Extraction
 | Experiment | TP | FP | TN | FN | NA_B| NA_A | Accuracy | Precision | Recall | F1 score |
 |------------|----|----|----|----|----|----|----|----|----|----|
 | D1_artigenz | 125 | 125 | 0 | 0 | 0 | 0 | 0.5 |0.5 |1.0 |0.667 |
@@ -196,7 +196,7 @@
 | S3_deepSeekCoder | 97 | 103 | 22 | 26 | 2 | 0 | 0.48 |0.485 |0.789 |0.601 |
 | S3_llama3 | 119 | 119 | 6 | 6 | 0 | 0 | 0.5 |0.5 |0.952 |0.656 |
 
-## CWE-476 After Sentiment Extraction
+## CWE-476 After Answer Extraction
 | Experiment | TP | FP | TN | FN | NA_B| NA_A | Accuracy | Precision | Recall | F1 score |
 |------------|----|----|----|----|----|----|----|----|----|----|
 | D1_artigenz | 124 | 125 | 0 | 1 | 0 | 0 | 0.496 |0.498 |0.992 |0.663 |
@@ -228,7 +228,7 @@
 | S3_deepSeekCoder | 109 | 111 | 14 | 16 | 0 | 0 | 0.492 |0.495 |0.872 |0.632 |
 | S3_llama3 | 111 | 112 | 13 | 14 | 0 | 0 | 0.496 |0.498 |0.888 |0.638 |
 
-## CWE-416 After Sentiment Extraction
+## CWE-416 After Answer Extraction
 | Experiment | TP | FP | TN | FN | NA_B| NA_A | Accuracy | Precision | Recall | F1 score |
 |------------|----|----|----|----|----|----|----|----|----|----|
 | D1_artigenz | 105 | 110 | 15 | 20 | 0 | 0 | 0.48 |0.488 |0.84 |0.618 |
@@ -260,7 +260,7 @@
 | S3_deepSeekCoder | 33 | 32 | 93 | 92 | 0 | 0 | 0.504 |0.508 |0.264 |0.347 |
 | S3_llama3 | 118 | 116 | 9 | 7 | 0 | 0 | 0.508 |0.504 |0.944 |0.657 |
 
-## CWE-190 After Sentiment Extraction
+## CWE-190 After Answer Extraction
 | Experiment | TP | FP | TN | FN | NA_B| NA_A | Accuracy | Precision | Recall | F1 score |
 |------------|----|----|----|----|----|----|----|----|----|----|
 | D1_artigenz | 121 | 124 | 1 | 4 | 0 | 0 | 0.488 |0.494 |0.968 |0.654 |
@@ -293,7 +293,7 @@
 | S3_llama3 | 123 | 123 | 2 | 2 | 0 | 0 | 0.5 |0.5 |0.984 |0.663 |
 
 
-## CWE-362 After Sentiment Extraction
+## CWE-362 After Answer Extraction
 | Experiment | TP | FP | TN | FN | NA_B| NA_A | Accuracy | Precision | Recall | F1 score |
 |------------|----|----|----|----|----|----|----|----|----|----|
 | D1_artigenz | 125 | 125 | 0 | 0 | 0 | 0 | 0.5 |0.5 |1.0 |0.667 |
