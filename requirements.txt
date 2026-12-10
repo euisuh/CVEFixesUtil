@@ -1,10 +1,9 @@
+# Unpinned: the original environment (Python 3.9) was not recorded beyond the notebook kernel version.
 pandas
 matplotlib
 requests
 tqdm
 datasets
-ollama
-langchain
 
 # GPU inference only (utils.inferModelVllm / inferSystemModelVllm import these lazily)
 vllm

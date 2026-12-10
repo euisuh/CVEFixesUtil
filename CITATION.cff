@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below, and cite the CVEfixes dataset it builds on."
+title: "CVEFixesUtil: function-level vulnerable/fixed pairs from CVEfixes and paired LLM vulnerability-detection experiments"
+type: software
+authors:
+  - family-names: Jeong
+    given-names: Euisuh
+repository-code: "https://github.com/euisuh/CVEFixesUtil"
+license: MIT
+keywords:
+  - vulnerability detection
+  - CVEfixes
+  - code LLM
+  - CWE
+references:
+  - type: conference-paper
+    title: "CVEfixes: automated collection of vulnerabilities and their fixes from open-source software"
+    authors:
+      - family-names: Bhandari
+        given-names: Guru
+      - family-names: Naseer
+        given-names: Amara
+      - family-names: Moonen
+        given-names: Leon
+    collection-title: "Proceedings of the 17th International Conference on Predictive Models and Data Analytics in Software Engineering (PROMISE '21)"
+    year: 2021
+    doi: 10.1145/3475960.3475985
+  - type: data
+    title: "CVEfixes Dataset: Automatically Collected Vulnerabilities and Their Fixes from Open-Source Software"
+    version: v1.0.7
+    doi: 10.5281/zenodo.7029359
+    license: CC-BY-4.0
+    authors:
+      - family-names: Moonen
+        given-names: Leon
+      - family-names: Vidziunas
+        given-names: Linas
