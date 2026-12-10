@@ -143,15 +143,12 @@ Experiment names: `S1`–`S3` (standard), `R1`–`R2` (reasoning), `D1`–`D2` (
 
 ## Author role
 
-Repository owner and main contributor ([@euisuh15](https://github.com/euisuh15)) — ~68 of 75 commits. I built the
+Repository owner and main contributor ([@euisuh](https://github.com/euisuh)). I built the
 CVEfixes extraction and pair-construction pipeline (`main.ipynb`), the CWE selection and split logic
 (`analysis.ipynb`), the vLLM inference and templating layer (`utils.py`), the experiment runner
 (`kat_vllm_experiment.py`), the answer-extraction pass (`evaluation1.py`), and the scoring that produced the tables
 in `experiments/kat_experiment.md`. The prompt library (`prompts_kat.py`) and parts of the multi-experiment pipeline were
 contributed by [@CathrineShalby](https://github.com/CathrineShalby) and merged via PRs #1 and #3.
-
-The published dataset derived from this pipeline is on Hugging Face:
-[euisuh15/cveFixes1](https://huggingface.co/datasets/euisuh15/cveFixes1).
 
 ## Related work / citation
 
@@ -223,10 +220,19 @@ C++ pairs were extracted (`CVEFixes_c++.csv`) but were not tabulated per CWE.
 - **Not reproducible end-to-end from a clean clone.** `assets/` and `kat_res/` are git-ignored, so the split
   (`vulC7_test.csv`), `cwe25.json`, and the raw model outputs are not in the repository — only the aggregated
   tables in `experiments/kat_experiment.md`.
-- **Notebooks are exploratory.** `main.ipynb` and `analysis.ipynb` are linear working notebooks with dead cells
-  and intermediate re-assignments; they document how the dataset was built rather than serving as a clean API.
-- **`experiments/experiment.md` is a template, not results.** Its tables are placeholder `000` values from an earlier round;
-  the measured numbers live in `experiments/kat_experiment.md`.
+- **Notebooks do not run top-to-bottom.** `main.ipynb` and `analysis.ipynb` are working notebooks that record how
+  the dataset was built; they are not a clean pipeline. Known breaks, as of this commit:
+  - cells were executed out of order (execution counts jump and restart), with dead cells and re-assignments;
+  - `main.ipynb` writes its CSVs to the working directory (`CVEFixes_<lang>.csv`, `CVEFixes_go_25.csv`, `vul7.csv`)
+    but later cells read `assets/CVEFixes_<lang>_25.csv`, so files were moved by hand between steps;
+  - `analysis.ipynb` reads `vul7.csv` and writes `test_vulC7.csv`, while `kat_vllm_experiment.py` reads
+    `assets/vulC7_test.csv`;
+  - `analysis.ipynb` does `from evaluation import *` for `get_prediction` / `classify_report`. `evaluation.py` was
+    removed in commit `6e2d84e` (it ran the re-ask loop at import time), and the current re-ask script,
+    `evaluation1.py`, parses CLI arguments at import time, so it cannot stand in;
+  - the kernels were Python 3.9 (3.9.19 recorded in the notebook metadata).
+- **`experiments/experiment.md` holds prompt templates only.** Its result sections are marked not yet run; the
+  measured numbers live in `experiments/kat_experiment.md`.
 - **Detection labels are commit-derived.** A function is "vulnerable" because it precedes a CVE-linked fix commit;
   the fixed version may still contain other, unrelated vulnerabilities, so FP counts are an upper bound on real
   false positives.
@@ -237,6 +243,11 @@ C++ pairs were extracted (`CVEFixes_c++.csv`) but were not tabulated per CWE.
 - **Evaluated models are 7–8B open weights** (llama3, codeQwen, deepSeekCoder, artigenz) at temperature 0; results
   do not speak to larger or frontier models.
 
-## License
+## License and data provenance
 
-MIT, see [`LICENSE`](LICENSE). The CVEfixes data is distributed separately under its own terms.
+Code: MIT, see [`LICENSE`](LICENSE). To cite this repository, see [`CITATION.cff`](CITATION.cff).
+
+Data: CVEfixes v1.0.7 is published on Zenodo under CC BY 4.0. Any CSV produced by these notebooks (method pairs,
+the evaluation split) is derived from it and carries that license, so redistribute it with attribution to
+the CVEfixes authors (citations above). No derived data is in the current tree; earlier commits in the git history did
+contain derived CSVs, which is why a full clone is larger than the tree.
